@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+*.pkl
+*.model
+*.zip
+*.log
+data/raw/
