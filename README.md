@@ -1,4 +1,4 @@
-
+<div align="center">
 
 # 🚀 Semantic Product Ranking Framework
 
@@ -8,6 +8,8 @@
 ![NLP](https://img.shields.io/badge/NLP-Top2Vec-orange?style=for-the-badge)
 ![Decision-Making](https://img.shields.io/badge/MCDM-TOPSIS-green?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Project-Complete-success?style=for-the-badge)
+
+</div>
 
 ---
 
@@ -42,14 +44,12 @@ This framework introduces structured, mathematically grounded ranking.
 ---
 
 # 🏗 System Architecture
-
 ```bash
-
 Raw Reviews
 ↓
 Data Cleaning
 ↓
-Top2Vec Topic Modeling
+Top2Vec Topic Modeling (Colab GPU)
 ↓
 Topic Aggregation
 ↓
@@ -60,7 +60,6 @@ Decision Matrix Construction
 TOPSIS Ranking
 ↓
 Final Ranked Products
-
 ```
 
 ---
@@ -76,7 +75,7 @@ Final Ranked Products
 
 ---
 
-## 2️⃣ Semantic Topic Modeling
+## 2️⃣ Semantic Topic Modeling (Top2Vec)
 
 - Embedding model: `all-MiniLM-L6-v2`
 - UMAP dimensionality reduction
@@ -91,11 +90,8 @@ Each review receives a dominant `topic_id`.
 
 Shannon Entropy:
 
-```
-
 H = - Σ (p_i log p_i)
 
-```
 
 Measures thematic richness of product discussions.
 
@@ -143,25 +139,60 @@ The system produces balanced, multi-dimensional rankings.
 
 ---
 
+# ☁️ Google Colab (Top2Vec Training)
+
+Due to computational requirements of transformer-based embeddings, Top2Vec training was performed in Google Colab.
+
+### Colab Runtime Configuration
+
+- Runtime Type: GPU
+- Embedding Model: all-MiniLM-L6-v2
+- Training Subset: 40,000 reviews
+
+### Colab Workflow
+
+1. Upload cleaned dataset  
+2. Install dependencies:
+!pip install top2vec[sentence_encoders]
+!pip install umap-learn hdbscan
+
+3. Train Top2Vec model  
+4. Extract document-level topic assignments  
+5. Export `reviews_with_topics.csv`  
+6. Download output file  
+7. Continue aggregation and ranking locally  
+
+---
+
+## 🔁 Hybrid Execution Strategy
+
+- Topic modeling → Google Colab (GPU accelerated)
+- Aggregation + Ranking → Local environment
+- Evaluation + Visualization → Local environment
+
+This ensures:
+- Efficient transformer embedding computation
+- Lightweight local processing
+- Reproducible modular pipeline
+
+---
+
 # 📂 Repository Structure
-
 ```bash
-
 semantic-product-ranking-framework/
 │
 ├── data/
 ├── scripts/
-│   ├── cleaning_data.py
-│   ├── train_top2vec.py
-│   ├── predict_topics.py
-│   ├── rank_with_topsis.py
-│   ├── evaluation.py
-│   └── baseline_comparison.py
+│ ├── cleaning_data.py
+│ ├── train_top2vec.py
+│ ├── predict_topics.py
+│ ├── rank_with_topsis.py
+│ ├── evaluation.py
+│ └── baseline_comparison.py
 │
 ├── results/
 ├── requirements.txt
 └── README.md
-
 ```
 
 ---
@@ -214,11 +245,8 @@ This framework can be adapted for:
 # ⚙️ Reproducibility
 
 Install dependencies:
-
 ```bash
-
 pip install -r requirements.txt
-
 ```
 
 Run pipeline:
@@ -238,11 +266,14 @@ python rank_with_topsis.py
 python evaluation.py
 ```
 
+
 ---
+
+<div align="center">
+
 ## 👤 Author
 
 **Bhuvanesh Kumar**  
 Python Developer | Machine Learning & NLP | Analytical Systems Engineer  
 
----
-
+</div>
